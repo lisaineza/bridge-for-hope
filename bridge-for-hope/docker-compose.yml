@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: bfh-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bfh
+      POSTGRES_PASSWORD: bfh_local_password
+      POSTGRES_DB: bridge_for_hope
+    ports:
+      - "5432:5432"
+    volumes:
+      - bfh_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bfh -d bridge_for_hope"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bfh_pgdata:

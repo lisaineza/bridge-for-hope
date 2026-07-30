@@ -1,0 +1,690 @@
+/* ---------------------------------------------------------------------------
+   Bridge for Hope — design tokens
+
+   The platform's job is to make money traceable, and it deliberately cannot
+   lean on photographs of children. So the visual language borrows from an
+   audited ledger rather than a charity brochure: cool paper, a structural
+   indigo, and every currency figure set in a monospace face with tabular
+   numerals so columns of money line up and stay comparable.
+--------------------------------------------------------------------------- */
+
+:root {
+  --ink: #101522;
+  --ink-soft: #2a3242;
+  --muted: #5b6779;
+  --paper: #f4f6f8;
+  --surface: #ffffff;
+  --line: #dde3ea;
+  --line-strong: #c3ccd8;
+
+  --indigo: #22409a;
+  --indigo-deep: #16255c;
+  --indigo-wash: #eef1fb;
+  --verified: #0b7a55;
+  --verified-wash: #e6f4ee;
+  --pending: #9c6408;
+  --pending-wash: #fbf1de;
+  --halt: #a32b2b;
+  --halt-wash: #fbeceb;
+
+  --display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --body: 'Public Sans', system-ui, sans-serif;
+  --data: 'JetBrains Mono', ui-monospace, monospace;
+
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.375rem;
+  --step-3: 1.875rem;
+  --step-4: clamp(2.25rem, 5vw, 3.5rem);
+
+  --gap: 1rem;
+  --gap-lg: 2rem;
+  --radius: 4px;
+  --shell: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: var(--step-4);
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-2);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--indigo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+/* --- Layout ------------------------------------------------------------- */
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.page {
+  padding: 2.5rem 0 4rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head h1,
+.page-head h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--data);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.lede {
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+/* --- Header ------------------------------------------------------------- */
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 62px;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.0625rem;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+/* The mark: two spans of a bridge, drawn in type rather than an image. */
+.wordmark::before {
+  content: '';
+  width: 22px;
+  height: 12px;
+  border-top: 2px solid var(--indigo);
+  border-left: 2px solid var(--indigo);
+  border-right: 2px solid var(--indigo);
+  border-radius: 11px 11px 0 0;
+  flex: none;
+}
+
+.masthead nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--indigo);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--indigo);
+}
+
+/* --- Cards -------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+/* The status rule: a card's left edge carries its state. This is the one
+   decorative device in the system and it always encodes real information. */
+.card--ruled {
+  border-left: 3px solid var(--line-strong);
+}
+.card--ruled[data-state='PUBLISHED'],
+.card--ruled[data-state='VERIFIED'],
+.card--ruled[data-state='SUCCESSFUL'],
+.card--ruled[data-state='GRANTED'] {
+  border-left-color: var(--verified);
+}
+.card--ruled[data-state='DRAFT'],
+.card--ruled[data-state='PENDING'] {
+  border-left-color: var(--pending);
+}
+.card--ruled[data-state='CLOSED'],
+.card--ruled[data-state='SUSPENDED'],
+.card--ruled[data-state='REJECTED'],
+.card--ruled[data-state='FAILED'],
+.card--ruled[data-state='WITHDRAWN'] {
+  border-left-color: var(--halt);
+}
+.card--ruled[data-state='FUNDED'] {
+  border-left-color: var(--indigo);
+}
+
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.card-link:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.card h3 {
+  font-size: 1.125rem;
+  margin-bottom: 0.35rem;
+}
+
+/* --- Numbers ------------------------------------------------------------ */
+
+.figure {
+  font-family: var(--data);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.figure--lg {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1.2;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+}
+
+.stat .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+/* --- Progress ----------------------------------------------------------- */
+
+.meter {
+  height: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--indigo);
+  border-radius: 999px;
+}
+
+.meter-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* --- Chips -------------------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--data);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: var(--indigo-wash);
+  color: var(--indigo-deep);
+  white-space: nowrap;
+}
+
+.chip[data-tone='verified'] {
+  background: var(--verified-wash);
+  color: var(--verified);
+}
+.chip[data-tone='pending'] {
+  background: var(--pending-wash);
+  color: var(--pending);
+}
+.chip[data-tone='halt'] {
+  background: var(--halt-wash);
+  color: var(--halt);
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--indigo);
+  color: #fff;
+  transition: background 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--indigo-deep);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--danger {
+  background: var(--halt);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #7d1f1f;
+}
+
+.btn--sm {
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* --- Forms -------------------------------------------------------------- */
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field > label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.field input[type='number'] {
+  font-family: var(--data);
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field .hint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0.3rem 0 0;
+}
+
+.field .field-error {
+  font-size: 0.8125rem;
+  color: var(--halt);
+  margin: 0.3rem 0 0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.checkbox input {
+  width: auto;
+  margin-top: 0.3rem;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+/* --- Notices ------------------------------------------------------------ */
+
+.notice {
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--muted);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+  background: var(--surface);
+}
+
+.notice[data-tone='error'] {
+  border-left-color: var(--halt);
+  background: var(--halt-wash);
+  color: #6d1b1b;
+}
+
+.notice[data-tone='success'] {
+  border-left-color: var(--verified);
+  background: var(--verified-wash);
+  color: #0a5b40;
+}
+
+.notice[data-tone='info'] {
+  border-left-color: var(--indigo);
+  background: var(--indigo-wash);
+  color: var(--indigo-deep);
+}
+
+.notice ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+/* --- Table -------------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+table.ledger th {
+  text-align: left;
+  font-family: var(--data);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+table.ledger td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+table.ledger tr:last-child td {
+  border-bottom: none;
+}
+
+table.ledger td.num {
+  font-family: var(--data);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* --- Empty state -------------------------------------------------------- */
+
+.empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.empty h3 {
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+/* --- Hero --------------------------------------------------------------- */
+
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 3.5rem 0 3rem;
+}
+
+.hero h1 {
+  max-width: 16ch;
+}
+
+.hero-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero-figures .eyebrow {
+  margin-bottom: 0.2rem;
+}
+
+/* --- Footer ------------------------------------------------------------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 2rem 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Utility ------------------------------------------------------------ */
+
+.stack > * + * {
+  margin-top: 1rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+select.lang {
+  font-family: var(--data);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
