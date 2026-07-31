@@ -1,0 +1,34 @@
+# Render Blueprint — deploys Bridge for Hope as one free web service.
+# The app lives in the bridge-for-hope/ subfolder, so rootDir points there and
+# the Docker build context matches the Dockerfile's COPY paths.
+#
+# The database is Neon (free, no card). Set DATABASE_URL and DIRECT_URL in the
+# Render dashboard from the two connection strings Neon gives you.
+services:
+  - type: web
+    name: bridge-for-hope
+    runtime: docker
+    branch: manual-deployment
+    plan: free
+    region: frankfurt
+    rootDir: bridge-for-hope
+    dockerfilePath: Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_MOCK_INTEGRATIONS
+        value: "true"
+      # Render generates a strong random value once and keeps it.
+      - key: JWT_SECRET
+        generateValue: true
+      # Pooled Neon connection string (…-pooler…). Set in the dashboard.
+      - key: DATABASE_URL
+        sync: false
+      # Direct (unpooled) Neon connection string, used for migrations.
+      - key: DIRECT_URL
+        sync: false
+      # Your Render URL, e.g. https://bridge-for-hope.onrender.com
+      - key: CLIENT_ORIGIN
+        sync: false

@@ -1,0 +1,31 @@
+# Fly.io configuration for Bridge for Hope.
+# `app` and `primary_region` are set by `fly launch`; adjust if you edit by hand.
+app = "bridge-for-hope"
+primary_region = "jnb"   # Johannesburg — closest region to Sub-Saharan Africa
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  # Payments/emails log to the console until you set real keys and flip this to
+  # "false" via `fly secrets`. See the deploy notes.
+  USE_MOCK_INTEGRATIONS = "true"
+
+# Runs on every deploy, before the new version takes traffic. Applies any
+# pending Prisma migrations against the attached database. The script mirrors
+# DATABASE_URL into DIRECT_URL so only one database secret is needed.
+[deploy]
+  release_command = "sh scripts/release.sh"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
