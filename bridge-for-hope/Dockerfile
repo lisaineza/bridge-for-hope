@@ -32,4 +32,6 @@ COPY --from=server-build /app/server ./server
 COPY --from=client-build /app/client/dist ./client/dist
 WORKDIR /app/server
 EXPOSE 8080
-CMD ["node", "src/index.js"]
+# Applies migrations, then starts the API. The host injects PORT (Render, Fly,
+# etc.); the server reads it via process.env.PORT.
+CMD ["sh", "scripts/start.sh"]
