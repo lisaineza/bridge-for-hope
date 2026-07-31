@@ -1,0 +1,5 @@
+# Keep files that run inside the Linux container as LF regardless of host OS.
+# A CRLF checkout would break the release script's shebang and shell parsing.
+*.sh text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf

@@ -1,6 +1,10 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
 dotenv.config();
+
+const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
 function required(key, fallback) {
   const value = process.env[key] ?? fallback;
@@ -14,6 +18,10 @@ export const env = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: Number(process.env.PORT ?? 4000),
   clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173',
+  // Where the production build of the client lives, relative to this file:
+  // server/src/config -> ../../../client/dist. Overridable for other layouts.
+  clientDistPath:
+    process.env.CLIENT_DIST_PATH ?? path.resolve(currentDir, '../../../client/dist'),
   databaseUrl: required('DATABASE_URL'),
   jwt: {
     secret: required('JWT_SECRET'),
